@@ -27,6 +27,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px;
 .button:hover { background: #352a63; }
 .links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
 
+canvas { display: block; image-rendering: pixelated; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+button.button { font: 1.6rem/1 "Jersey 10", sans-serif; color: var(--lamp); }
+
 .sky { position: relative; overflow: hidden; background: var(--night); }
 #night { position: absolute; top: 0; left: 0; image-rendering: pixelated; }
 .hello { position: relative; max-width: 72rem; margin: 0 auto; padding: calc(var(--px) * 44) var(--gap) calc(var(--px) * 46); }
@@ -38,11 +42,11 @@ h1 { font-size: clamp(2.5rem, 4.6vw, 3.75rem); max-width: 11.5em; text-shadow: 0
 /* a panel house: the seams between its panels are drawn by the gradient */
 .house { position: relative; max-width: 78rem; margin: 0 auto; background: var(--wall); border-top: calc(var(--px) * 2) solid #7d7cb5; box-shadow: 0 calc(var(--px) * -1) 0 #2a2a55; }
 .floor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) * 1.3); padding: var(--gap) calc(var(--gap) * 1.2) calc(var(--gap) * 1.2); background: linear-gradient(var(--seam), var(--seam)) 50% 0 / var(--px) 100% no-repeat; }
-.top { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; background: none; }
+.top { grid-template-columns: minmax(0, 1fr); background: none; }
 .window { position: relative; display: flex; flex-direction: column; padding: calc(var(--px) * 7 + .75rem) clamp(1.25rem, 2.4vw, 2rem) clamp(1.25rem, 2.4vw, 2rem); background: var(--lamp); color: var(--ink);
   border: calc(var(--px) * 1) solid var(--white); box-shadow: 0 calc(var(--px) * 2) 0 #c9c4ea, 0 calc(var(--px) * 3) 0 #3b3b69, 0 0 calc(var(--px) * 9) rgba(255, 210, 122, .28); }
 /* the curtain: a rod, the cloth and its folds */
-.window::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--px) * 7); --cloth: #cf4a36; --fold: #a93727;
+.window::before { content: ""; position: absolute; z-index: 1; pointer-events: none; inset: 0 0 auto; height: calc(var(--px) * 7); --cloth: #cf4a36; --fold: #a93727;
   background:
     linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--px) no-repeat,
     linear-gradient(90deg, var(--fold) calc(var(--px) * 1), transparent 0) 0 0 / calc(var(--px) * 6) calc(var(--px) * 6) repeat-x,
@@ -52,39 +56,48 @@ h1 { font-size: clamp(2.5rem, 4.6vw, 3.75rem); max-width: 11.5em; text-shadow: 0
 .window:nth-child(2)::before { --cloth: #2a4fa8; --fold: #1e3c86; }
 .mosaic ~ .mosaic + .floor .window:first-child::before { --cloth: #7a4fa3; --fold: #5f3b82; }
 .mosaic ~ .mosaic + .floor .window:nth-child(2)::before { --cloth: #2b9c97; --fold: #1f7c78; }
-.window.tv::before { content: none; }
 .window > * { transition: opacity .12s steps(2); }
 .window.dark { background: #232349; box-shadow: 0 calc(var(--px) * 2) 0 #c9c4ea, 0 calc(var(--px) * 3) 0 #3b3b69; }
 .window.dark > * { opacity: 0; }
 .window h2 { font-size: clamp(2.3rem, 4vw, 3rem); }
 .top h2 { font-size: clamp(3.75rem, 8vw, 6rem); }
 .window p { margin-top: .75rem; max-width: 32em; }
-.window > img { margin: -.25rem 0 .5rem -.5rem; }
 .window .made { font-size: 1rem; font-weight: 600; }
 .window .links { margin-top: auto; padding-top: 1.1rem; }
-.window.tv { padding: 0; background: #23243f; }
-.window.tv img { display: block; width: 100%; height: auto; margin: 0; }
+.room { margin: calc(var(--px) * -7 - .75rem) calc(clamp(1.25rem, 2.4vw, 2rem) * -1) 1.25rem; overflow: hidden; border-bottom: var(--px) solid var(--white); }
+.room canvas { cursor: pointer; }
+.wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap); align-items: center; }
+.tries { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tries button { background: #fff0c9; padding: .3rem .7rem; font-size: 1rem; text-align: left; }
+.tries button:hover { background: #fff; }
+.computer { border: calc(var(--px) * 2) solid var(--ink); background: var(--ink); min-width: 0; }
+.stage { position: relative; overflow: hidden; }
+.stage canvas { cursor: pointer; }
+#says { position: absolute; top: 0; left: 0; margin: 0; max-width: min(19rem, 90%); width: max-content; padding: .45rem .8rem; background: #fff; color: var(--ink); font-size: 1.05rem; line-height: 1.35; white-space: pre-line; pointer-events: none; box-shadow: 0 var(--px) 0 #b9b3dd; }
+#says[hidden] { display: none; }
+#ask { display: flex; gap: .5rem; padding-top: calc(var(--px) * 2); }
+#ask input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: #fff; border: 0; border-radius: 0; padding: .6rem .8rem; }
+#ask button { background: var(--lamp); color: var(--ink); font: 1.6rem/1 "Jersey 10", sans-serif; padding: 0 1.1rem; }
+h2 .poke { font: inherit; background: none; padding: 0; }
+h2 .poke:hover { color: var(--lamp); }
 .mosaic { height: calc(var(--px) * 24); background: url(img/mosaic.svg) 50% 0 / calc(var(--px) * 24) auto repeat-x; border: solid #3b3b69; border-width: var(--px) 0; image-rendering: pixelated; box-sizing: content-box; }
 
-.entrance { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--gap) * 1.2); align-items: end; padding: var(--gap) calc(var(--gap) * 1.2) 0; background: #41416f; border-top: var(--px) solid #3b3b69; }
-.entrance > div:last-child { padding-bottom: calc(var(--gap) * 1.2); align-self: center; padding-top: var(--gap); }
+.entrance { position: relative; display: grid; grid-template-columns: auto 1fr; gap: calc(var(--gap) * 1.2); align-items: end; padding: var(--gap) calc(var(--gap) * 1.2) calc(var(--px) * 0); background: #41416f; border-top: var(--px) solid #3b3b69; }
+.entrance > div:last-child { position: relative; z-index: 1; padding-bottom: calc(var(--px) * 30); align-self: center; padding-top: var(--gap); }
 .entrance h2 { font-size: clamp(3rem, 6vw, 4.5rem); }
 .entrance p { margin-top: .9rem; max-width: 34em; }
 .entrance .links { margin-top: 1.6rem; }
 .entrance .button { background: var(--lamp); color: var(--ink); }
 .entrance .button:hover { background: #ffe2a6; }
-.door { width: calc(var(--px) * 34); height: calc(var(--px) * 56); border: calc(var(--px) * 2) solid #2a2a55; border-bottom: 0;
-  background:
-    linear-gradient(var(--lamp), var(--lamp)) calc(var(--px) * 4) calc(var(--px) * 5) / calc(var(--px) * 8) calc(var(--px) * 14) no-repeat,
-    linear-gradient(var(--lamp), var(--lamp)) calc(var(--px) * 18) calc(var(--px) * 5) / calc(var(--px) * 8) calc(var(--px) * 14) no-repeat,
-    linear-gradient(var(--lamp), var(--lamp)) calc(var(--px) * 17) calc(var(--px) * 29) / var(--px) calc(var(--px) * 5) no-repeat,
-    linear-gradient(#17565a, #17565a) 50% 0 / var(--px) 100% no-repeat, var(--tile);
-  box-shadow: 0 0 calc(var(--px) * 12) rgba(255, 210, 122, .35); }
-.street { position: relative; height: calc(var(--px) * 14); background: linear-gradient(#8a88ad 0 var(--px), #2b2a4a 0); }
+.door { align-self: end; width: calc(var(--px) * 34); box-shadow: 0 0 calc(var(--px) * 12) rgba(255, 210, 122, .35); }
+.door canvas { cursor: pointer; }
+.street { position: relative; height: calc(var(--px) * 52); margin-top: calc(var(--px) * -29); overflow: hidden; pointer-events: none; }
 
 @media (max-width: 46rem) {
   .hello { padding-bottom: calc(var(--px) * 76); }
-  .floor, .top { grid-template-columns: minmax(0, 1fr); background: none; }
+  .floor, .top, .wide { grid-template-columns: minmax(0, 1fr); background: none; }
+  .wide { background: var(--lamp); }
+  .wide .computer { order: -1; margin-top: .5rem; }
   .entrance { grid-template-columns: 1fr; }
   .entrance .door { order: 2; }
   .entrance > div:last-child { padding-bottom: 0; }

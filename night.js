@@ -11,6 +11,20 @@ const LETTERS = {c: ['', '', '.###', '#', '#', '#', '.###'], l: ['#', '#', '#', 
 const WIDE = {c: 4, l: 1, o: 4, w: 5, d: 4, y: 4};
 
 let W = 0, H = 0;
+// the houses on both sides
+function neighbours(z) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), w = 44, h = 72;
+    c.width = w; c.height = h;
+    const r = (a, b, d, e, color) => { x.fillStyle = color; x.fillRect(a, b, d, e); };
+    r(0, 0, w, h, '#2b2954'); r(0, 0, w, 1, '#232148'); r(0, 24, w, 1, '#232148'); r(0, 48, w, 1, '#232148'); r(0, 0, 1, h, '#232148');
+    [[0, 0, 1], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 2], [2, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 1]].forEach(([i, j, on]) => {
+        const a = 4 + i * 14, b = 6 + j * 24;
+        r(a, b, 9, 11, '#3d3a6e'); r(a + 1, b + 1, 7, 9, on ? on === 2 ? '#7c93c9' : '#c99a55' : '#1a1937'); r(a + 4, b + 1, 1, 9, '#3d3a6e'); r(a - 1, b + 11, 11, 1, '#3d3a6e');
+    });
+    document.body.style.background = `url(${c.toDataURL()}) 50% 0 / ${w * z}px ${h * z}px`;
+    document.body.style.imageRendering = 'pixelated';
+}
+
 function scenery() {
     const z = zoom(), w = Math.ceil(sky.clientWidth / z), h = Math.ceil(sky.clientHeight / z);
     if (w === W && h === H)
@@ -49,6 +63,10 @@ function scenery() {
     t(-3, 35, 7, 1, '#b9c0ea'); t(-4, 34, 9, 2, '#ffd98a'); t(-3, 32, 7, 1, '#8f96c8'); t(-1, 43, 3, 8, '#b9c0ea'); t(-2, 45, 5, 2, '#ff9d5c');
     for (let y = 46; y < 66; y++)
         t(0, y, 1, 1, Math.floor(y / 2) % 2 ? '#ff6b4a' : '#ffe3d0');
+    // on our own roof: an aerial
+    const roof = document.querySelector('.house').getBoundingClientRect(), rx = Math.round(roof.left / z);
+    r(rx + 9, H - 17, 1, 17, '#8f8dbb'); r(rx + 5, H - 16, 9, 1, '#8f8dbb'); r(rx + 6, H - 13, 7, 1, '#8f8dbb'); r(rx + 7, H - 10, 5, 1, '#8f8dbb');
+    neighbours(z);
     const left = document.querySelector('h1').getBoundingClientRect().left;
     let x = Math.round(left / z);
     for (const ch of 'clowdy') {

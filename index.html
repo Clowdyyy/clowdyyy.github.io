@@ -15,6 +15,8 @@
 <link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="night.js"></script>
+<script type="module" src="rooms.js"></script>
+<script type="module" src="pet.js"></script>
 </head>
 <body>
 <header class="sky">
@@ -28,52 +30,58 @@
 
 <main class="house">
   <section class="floor top">
-    <div class="window">
-      <h2>desk-pet</h2>
-      <p>My biggest project makes no business sense at all: it's a pixel ghost that lives on your desktop. It minimizes windows, plays music, does sums, answers questions and falls asleep when you leave.</p>
-      <p>It wears hats. Click the one above the roof.</p>
-      <p class="links"><a class="button" href="https://github.com/Clowdyyy/desk-pet/releases/latest">Get it for Windows, macOS or Linux</a> <a href="https://github.com/Clowdyyy/desk-pet">Read the code</a></p>
+    <div class="window wide">
+      <div class="about">
+        <h2>desk-pet</h2>
+        <p>My biggest project makes no business sense at all: it's a pixel ghost that lives on your desktop. It minimizes windows, plays music, does sums and falls asleep when you leave.</p>
+        <p>This one is real, try him. No AI needed for any of these:</p>
+        <p class="tries"><button type="button">square root of 144</button> <button type="button">put on a crown</button> <button type="button">minimize all windows and play music</button> <button type="button">become a cat</button> <button type="button">tell me a joke</button> <button type="button">go to sleep</button></p>
+        <p class="links"><a class="button" href="https://github.com/Clowdyyy/desk-pet/releases/latest">Get him for your computer</a> <a href="https://github.com/Clowdyyy/desk-pet">Read the code</a></p>
+      </div>
+      <div class="computer">
+        <div class="stage"><canvas role="img" aria-label="A small desktop with two windows and the ghost"></canvas><p id="says" role="status" hidden></p></div>
+        <form id="ask"><input type="text" aria-label="Ask the ghost" placeholder="Or ask him yourself" maxlength="120" autocomplete="off"><button type="submit">Ask</button></form>
+      </div>
     </div>
-    <div class="window tv"><img src="img/demo.gif" width="800" height="360" alt="The ghost flies over the desktop, is asked a question and answers it in a speech bubble"></div>
   </section>
   <div class="mosaic" aria-hidden="true"></div>
 
   <div class="floor">
-    <section class="window"><img src="img/food.svg" width="104" height="108" alt="">
+    <section class="window"><div class="room"><canvas data-room="kitchen" role="img" aria-label="A kitchen. The ghost in a chef hat takes a photo of every dish and adds up the calories"></canvas></div>
       <h2>nutrimind-bot</h2>
       <p>Send it a photo of your lunch and it counts the calories, protein, fat and carbs. Typing “two eggs and a coffee” works too.</p>
       <p class="made">Telegram bot on aiogram with Gemini</p>
-      <p class="links"><a href="https://github.com/Clowdyyy/nutrimind-bot">Read the code</a></p></section>
-    <section class="window"><img src="img/ticket.svg" width="104" height="108" alt="">
+      <p class="links"><button type="button" class="button poke">Feed him</button> <a href="https://github.com/Clowdyyy/nutrimind-bot">Read the code</a></p></section>
+    <section class="window"><div class="room"><canvas data-room="office" role="img" aria-label="An office. Letters come on a belt, the ghost in headphones sorts them and a phone rings for the red ones"></canvas></div>
       <h2>ai-ticket-agent</h2>
       <p>Reads support tickets, works out what each one is about and pings a human in Telegram when someone is really angry.</p>
       <p class="made">FastAPI webhook with Gemini</p>
-      <p class="links"><a href="https://github.com/Clowdyyy/ai-ticket-agent-fastapi">Read the code</a></p></section>
+      <p class="links"><button type="button" class="button poke">Send an angry letter</button> <a href="https://github.com/Clowdyyy/ai-ticket-agent-fastapi">Read the code</a></p></section>
   </div>
   <div class="mosaic" aria-hidden="true"></div>
 
   <div class="floor">
-    <section class="window"><img src="img/pc.svg" width="104" height="108" alt="">
+    <section class="window"><div class="room"><canvas data-room="bedroom" role="img" aria-label="A bedroom. The cat ghost on the sofa turns the computer on and off with a phone"></canvas></div>
       <h2>pc-control</h2>
       <p>Left the computer on? Put it to sleep from your phone. Or skip a song, read the clipboard, close whatever is eating the memory.</p>
       <p class="made">Telegram bot for a Windows computer</p>
-      <p class="links"><a href="https://github.com/Clowdyyy/pc-control">Read the code</a></p></section>
-    <section class="window"><img src="img/pdf.svg" width="104" height="108" alt="">
+      <p class="links"><button type="button" class="button poke">Press the button</button> <a href="https://github.com/Clowdyyy/pc-control">Read the code</a></p></section>
+    <section class="window"><div class="room"><canvas data-room="library" role="img" aria-label="A library. The ghost in glasses finds the right line on a big page"></canvas></div>
       <h2>ai-document-analyst</h2>
       <p>Ask questions about a PDF and get answers from it. The model runs on your own computer, so the file never leaves it.</p>
       <p class="made">LangChain and ChromaDB with Llama 3</p>
-      <p class="links"><a href="https://github.com/Clowdyyy/ai-document-analyst">Read the code</a></p></section>
+      <p class="links"><button type="button" class="button poke">Ask him something</button> <a href="https://github.com/Clowdyyy/ai-document-analyst">Read the code</a></p></section>
   </div>
 
   <section class="entrance">
-    <div class="door" aria-hidden="true"></div>
+    <div class="door"><canvas data-room="door" role="img" aria-label="The front door"></canvas></div>
     <div>
-      <h2>Knock, knock</h2>
+      <h2><button type="button" class="poke">Knock, knock</button></h2>
       <p>Need a bot, or something that reads, sorts or answers for you? Tell me what it should do. It's <span id="clock">evening</span> in Tashkent right now.</p>
       <p class="links"><a class="button" href="https://t.me/clwdx">Write to @clwdx on Telegram</a> <a href="https://github.com/Clowdyyy">See my GitHub</a></p>
     </div>
   </section>
 </main>
-<div class="street" aria-hidden="true"></div>
+<div class="street" aria-hidden="true"><canvas data-room="street"></canvas></div>
 </body>
 </html>
