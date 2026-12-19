@@ -31,8 +31,8 @@ function kitchen() {
     const next = () => { if (!eaten) total += FOOD[n][1]; n = (n + 1) % FOOD.length; start = now; eaten = false; if (total > 2000) total = 0; };
     return {poke: next, draw(b, w, t) {
         now = t;
+        if (t - start > 3.4) next();
         const H = 58, c = Math.round(w / 2), age = t - start, [name, kcal] = FOOD[n];
-        if (age > 3.4) next();
         b.r(0, 0, w, H, '#ffe3ae');
         for (let y = 26; y < 46; y += 5) for (let x = y % 2 * 4; x < w; x += 8) b.r(x, y, 7, 4, '#f6cf8b');
         b.r(8, 18, 34, 2, 'n'); // the shelf
